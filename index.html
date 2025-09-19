@@ -1,0 +1,79 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:#ccc;font-family:sans-serif}
+.c{width:100%;max-width:400px;background:#aaa;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;box-shadow:0 5px 15px rgba(0,0,0,0.3)}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.t{text-align:left;color:#111;font-weight:600;font-size:14px}
+.solar{width:35%;height:20px;background:linear-gradient(90deg,#333 10%,#555 20%,#333 30%,#555 40%,#333 50%,#555 60%,#333 70%,#555 80%,#333 90%);border-radius:3px;animation:shine 2s infinite}
+@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+#d{width:100%;height:50px;background:#222;color:#0f0;text-align:right;font-size:24px;margin-bottom:10px;border-radius:6px;padding:5px;transition:box-shadow 0.1s}
+.r{display:flex;gap:5px;margin-bottom:5px;width:100%}
+button{flex:1;height:50px;border-radius:8px;border:none;font-size:18px;cursor:pointer;box-shadow:inset 0 -2px rgba(0,0,0,0.2);transition:all 0.08s}
+button:active{transform:translateY(2px);box-shadow:inset 0 0 rgba(0,0,0,0.2)}
+.op{background:#f90;color:#fff}
+.eq{background:#0c0;color:#fff}
+.alt{background:#f66;color:#fff}
+.special{background:#ccc;color:#000}
+@media(max-width:360px){#d{height:45px;font-size:20px}button{height:45px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="c" id="calc">
+ <div class="top"><div class="t">quadlegacy calculator</div><div class="solar"></div></div>
+ <div id="d"></div>
+
+ <div class="r">
+   <button class="alt" a="c">AC</button>
+   <button class="special" a="b"><=</button>
+   <button class="special" a="p">%</button>
+   <button class="special" v=":">:</button>
+ </div>
+
+ <div class="r">
+   <button v="7">7</button>
+   <button v="8">8</button>
+   <button v="9">9</button>
+   <button class="op" v="×">×</button>
+ </div>
+
+ <div class="r">
+   <button v="4">4</button>
+   <button v="5">5</button>
+   <button v="6">6</button>
+   <button class="op" v="-">-</button>
+ </div>
+
+ <div class="r">
+   <button v="1">1</button>
+   <button v="2">2</button>
+   <button v="3">3</button>
+   <button class="op" v="+">+</button>
+ </div>
+
+ <div class="r">
+   <button v="(" class="special">(</button>
+   <button v=")" class="special">)</button>
+   <button v="0">0</button>
+   <button class="eq" a="=">=</button>
+ </div>
+</div>
+
+<script>
+d=document.getElementById('d')
+c=document.getElementById('calc')
+c.addEventListener('click',e=>{
+  b=e.target
+  v=b.getAttribute('v')
+  a=b.getAttribute('a')
+  if(a=='c'){d.innerText='';flash();return}
+  if(a=='b'){d.innerText=d.innerText.slice(0,-1);flash();return}
+  if(a=='p'){m=d.innerText.match(/([0-9]+(?:,[0-9]+)?)$/);if(!m)return;d.innerText=d.innerText.slice(0,m.index)+(parseFloat(m[1].replace(',','.'))/100).toString().replace('.',',');flash();return}
+  if(a=='='){try{expr=d.innerText.replace(/×/g,'*').replace(/:/g,'/').replace(/,/g,'.');res=Function('return('+expr+')')();d.innerText=res.toString().replace('.',',');flash()}catch(e){d.innerText='Ошибка';flash()};return}
+  if(v){d.innerText+=v;flash()}
+})
+function flash(){d.style.boxShadow='0 0 15px #0f0';setTimeout(()=>{d.style.boxShadow='0 0 0 #0f0'},80)}
+</script>
+</body>
+</html>
